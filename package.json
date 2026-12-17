@@ -14,7 +14,8 @@
     "test": "node tools/prepare.mjs && node --experimental-strip-types --test --test-concurrency=1 tests/*.test.mjs",
     "export:offline": "node tools/prepare.mjs --export",
     "test:regression": "node tools/prepare.mjs && node tools/regress.mjs",
-    "test:assets": "node tools/validate-assets.mjs"
+    "test:assets": "node tools/validate-assets.mjs",
+    "build:native": "node tools/prepare.mjs --export && node tools/build-native.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

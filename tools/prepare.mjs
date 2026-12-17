@@ -1,3 +1,4 @@
+import { releasePreview } from './release.mjs';
 import { generatePremium09 } from './premium.mjs';
 import { runtimePreview } from './runtime-assets.mjs';
 import { assetFirstPreview, generateAssetPack07 } from './asset-first.mjs';
@@ -38,5 +39,6 @@ const surfaces=generateSurfaceAtlases(),surface=surfacePreview(harbor,surfaces);
 const assetFirst=assetFirstPreview(surface);writeFileSync('public/marina-assets.html',assetFirst);const pack07=generateAssetPack07(assetFirst,surfaces);console.log('Asset pack:',pack07.instances.length,pack07.rawBytes,pack07.packedBytes);
 const runtime=runtimePreview(assetFirst);writeFileSync('public/marina-runtime.html',runtime);writeFileSync('public/marina-runtime-served.html',runtimePreview(assetFirst,'public/asset-first',{embed:false}));
 const premium=generatePremium09(assetFirst,surfaces);writeFileSync('public/marina-premium.html',premium.html);console.log('Premium asset pack:',premium.manifest.instances.length,premium.vertices,premium.manifest.packedBytes);
-if(process.argv.includes('--export')){mkdirSync('exports',{recursive:true});writeFileSync('exports/skyline-classic.html',bytes);writeFileSync('exports/skyline-marina-preview.html',marinaPreview(html));writeFileSync('exports/skyline-marina-pbr-preview.html',pbr);writeFileSync('exports/skyline-marina-environment.html',environment);writeFileSync('exports/skyline-marina-harbor.html',harbor);writeFileSync('exports/skyline-marina-surfaces.html',surface);writeFileSync('exports/skyline-marina-assets.html',assetFirst);writeFileSync('exports/skyline-marina-runtime.html',runtime);writeFileSync('exports/skyline-marina-premium.html',premium.html);}
+const release=releasePreview(premium.html);writeFileSync('public/marina-release.html',release);
+if(process.argv.includes('--export')){mkdirSync('exports',{recursive:true});writeFileSync('exports/skyline-classic.html',bytes);writeFileSync('exports/skyline-marina-preview.html',marinaPreview(html));writeFileSync('exports/skyline-marina-pbr-preview.html',pbr);writeFileSync('exports/skyline-marina-environment.html',environment);writeFileSync('exports/skyline-marina-harbor.html',harbor);writeFileSync('exports/skyline-marina-surfaces.html',surface);writeFileSync('exports/skyline-marina-assets.html',assetFirst);writeFileSync('exports/skyline-marina-runtime.html',runtime);writeFileSync('exports/skyline-marina-premium.html',premium.html);writeFileSync('exports/skyline-release.html',release);}
 console.log('Verified and prepared Classic:',expected,'('+bytes.length+' bytes)');

@@ -74,3 +74,7 @@ Run `npm run export:offline` to generate `exports/skyline-marina-runtime.html`. 
 ## Phase 09 waterfront composition candidate
 
 Run `npm run export:offline` to generate `exports/skyline-marina-premium.html` and the separate SKM1 pack under `public/premium/`. The Vite shell route `?district=marina-premium` uses embedded new assets and preserves the earlier Phase 08 external bundle route. See [Phase 09 evidence and limitations](docs/phase09.md).
+
+## Phase 10 — Native release candidate
+
+Run `npm run build:native` (Node >=22.12, no dependency installation) to prepare the complete native distribution in `native-dist/`. Open `native-dist/index.html` for RC 1 or `native-dist/classic.html` for the unchanged original. The Vite shell retains its previous default and routes; `?district=release` selects the RC. See [Phase 10 evidence and limitations](docs/phase10.md). No deployment is implied.

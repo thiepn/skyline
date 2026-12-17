@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {performance} from 'node:perf_hooks';
+import vm from 'node:vm';
+import {index08} from '../tools/runtime-assets.mjs';
+import {index10,releasePreview} from '../tools/release.mjs';
+const before=readFileSync('public/marina-premium.html','utf8'),after=readFileSync('public/marina-release.html','utf8');
+const hash=a=>createHash('sha256').update(Buffer.from(a.buffer,a.byteOffset,a.byteLength)).digest('hex');
+function capture(html){let src=html.match(/<script>([\s\S]*?)<\/script>/)[1],anchor='const materialCounts07=';assert.equal(src.split(anchor).length,2);src=src.replace(anchor,'window.capture={mesh:withNormals(staticMesh),ids:materialIDs07,chunks,totalVertices};throw Error("CAPTURE10");'+anchor);const gl=new Proxy({}, {get:(_,k)=>k==='getShaderParameter'||k==='getProgramParameter'?()=>true:()=>({})});const ctx={document:{querySelector:()=>({getContext:()=>gl})},window:{},Math,atob,URLSearchParams,location:{search:''}};vm.createContext(ctx);try{vm.runInContext(src,ctx)}catch(e){if(e.message!=='CAPTURE10')throw e}return ctx.window.capture;}
+test('release is deterministic, guarded by exact parent digest, and retains simulation and asset sources',()=>{assert.equal(releasePreview(before),after);assert.throws(()=>releasePreview(after));assert.throws(()=>releasePreview('bad'));const a=capture(before),b=capture(after);assert.equal(hash(a.mesh),hash(b.mesh));assert.equal(hash(a.ids),hash(b.ids));assert.equal(JSON.stringify(a.chunks),JSON.stringify(b.chunks));assert.equal(a.totalVertices,899742);});
+test('typed indexing exactly matches the previous indexer including material boundaries and signed zero',()=>{const data=Float32Array.from([0,1,2,3,4,5,6,7,8,-0,1,2,3,4,5,6,7,8,0,1,2,3,4,5,6,7,8,0,1,2,3,4,5,6,7,8,0,1,2,3,4,5,6,7,8,0,1,2,3,4,5,6,7,8]),ids=Uint8Array.from([1,1,2,1,1,1]),chunks=[{start:0,count:3},{start:3,count:3}],a=index08(data,ids,chunks),b=index10(data,ids,chunks);assert.equal(a.unique,b.unique);for(const k of ['data','materials','indices'])assert.equal(hash(a[k]),hash(b[k]));assert.throws(()=>index10(data,ids,[{start:1,count:6}]));assert.throws(()=>index10(data,ids,[{start:0,count:3}]));});
+test('full Phase 09 GPU buffer hashes identical; measure index stage only',()=>{const c=capture(before),times={old:[],new:[]};let old,newer;for(let i=0;i<3;i++){let t=performance.now();old=index08(c.mesh,c.ids,c.chunks);times.old.push(performance.now()-t);t=performance.now();newer=index10(c.mesh,c.ids,c.chunks);times.new.push(performance.now()-t);assert.equal(old.unique,newer.unique);for(const k of ['data','materials','indices'])assert.equal(hash(old[k]),hash(newer[k]));}assert.equal(newer.unique,700452);assert.equal(newer.data.byteLength+newer.materials.byteLength+newer.indices.byteLength,29515692);console.log('Index timings ms:',JSON.stringify(times));});
