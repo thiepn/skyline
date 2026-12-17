@@ -1,9 +1,24 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { SceneRenderer, SceneSnapshot, RenderFrame } from '../engine/contract.ts';
 import { splitMesh } from '../engine/mesh.ts';
 
 /** Opt-in visual bridge, not yet a qualified replacement for the Classic renderer. */
 export class ThreeRenderer implements SceneRenderer {
+  readonly replacementVertexCount?: number;
+  private landmark?: THREE.Group;
+  static async withMarinaAsset(root: URL) {
+    const [metaResponse, modelResponse] = await Promise.all([fetch(new URL('models/marina-lighthouse-indexed.json',root)),fetch(new URL('models/marina-lighthouse-indexed.glb',root))]);
+    if (!metaResponse.ok || !modelResponse.ok) throw Error('Marina asset unavailable');
+    const meta = await metaResponse.json(); const bytes = await modelResponse.arrayBuffer();
+    const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+    if (digest !== meta.sha256 || !Number.isSafeInteger(meta.vertexCount) || meta.vertexCount <= 0) throw Error('Marina asset integrity failure');
+    const gltf = await new GLTFLoader().parseAsync(bytes,root.href);
+    let vertices=0; gltf.scene.traverse(o=>{if(o instanceof THREE.Mesh){vertices+=o.geometry.index?.count ?? o.geometry.getAttribute('position').count;o.castShadow=true;o.receiveShadow=true;}});
+    if(vertices!==meta.vertexCount){disposeLandmark(gltf.scene);throw Error('Marina GLB vertex count mismatch');}
+    return new ThreeRenderer(gltf.scene,vertices);
+  }
+  constructor(landmark?: THREE.Group, vertices?: number) {this.landmark=landmark;this.replacementVertexCount=vertices;}
   private renderer?: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera();
@@ -40,6 +55,7 @@ export class ThreeRenderer implements SceneRenderer {
     Object.assign(this.sun.shadow.camera,{left:-85,right:85,top:85,bottom:-85,near:1,far:240});
     this.sun.shadow.mapSize.set(2048,2048); this.sun.shadow.bias=-.0002; this.sun.shadow.normalBias=.035; this.sun.castShadow=true;
     this.scene.add(this.sun,this.sun.target); this.camera.matrixAutoUpdate=false; this.camera.matrixWorldAutoUpdate=false;
+    if(this.landmark)this.scene.add(this.landmark);
     for(const c of s.chunks) this.mesh(s.staticMesh,c.start,c.count);
     for(const m of s.moving) this.moving.set(m.id,this.mesh(m.data));
     // The original canvas remains the pointer-lock target; overlay never receives input.
@@ -54,5 +70,12 @@ export class ThreeRenderer implements SceneRenderer {
     for(const p of f.moving){const m=this.moving.get(p.id);if(m){m.visible=p.visible;m.position.set(p.x,p.y,p.z);}}
     r.shadowMap.enabled=f.shadows; r.render(this.scene,this.camera);
   }
-  dispose(){if(this.disposed)return;this.disposed=true;for(const g of this.geometries)g.dispose();this.geometries=[];this.material.dispose();this.sun.shadow.dispose();this.renderer?.dispose();this.renderer=undefined;this.overlay?.remove();if(this.source)this.source.style.opacity=this.sourceOpacity;this.moving.clear();this.scene.clear();}
+  dispose(){if(this.disposed)return;this.disposed=true;for(const g of this.geometries)g.dispose();this.geometries=[];this.material.dispose();if(this.landmark){disposeLandmark(this.landmark);this.landmark=undefined;}this.sun.shadow.dispose();this.renderer?.dispose();this.renderer=undefined;this.overlay?.remove();if(this.source)this.source.style.opacity=this.sourceOpacity;this.moving.clear();this.scene.clear();}
+}
+
+function disposeLandmark(root: THREE.Group) {
+ const geometries=new Set<THREE.BufferGeometry>(),materials=new Set<THREE.Material>(),textures=new Set<THREE.Texture>();
+ root.traverse(o=>{if(o instanceof THREE.Mesh){geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);}});
+ for(const m of materials){for(const value of Object.values(m))if(value instanceof THREE.Texture)textures.add(value);m.dispose();}
+ for(const t of textures)t.dispose();for(const g of geometries)g.dispose();root.clear();
 }

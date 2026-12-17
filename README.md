@@ -1,4 +1,4 @@
-# SKYLINE 2.0 — Phase 01
+# SKYLINE 2.0 — Phase 02 candidate
 
 A modular production foundation for the original first-person Mediterranean parkour game. Classic V11 remains the qualified gameplay and visual baseline. New Three.js rendering is opt-in and experimental, not the default.
 
@@ -38,3 +38,27 @@ The default Vite entry serves the untouched Classic. Add `?renderer=three` to tr
 ## Scope and next phase
 
 63 rooftops, 114 collision bodies, 3 ferries, existing records, five continuous regression routes and original controls remain frozen. No paid services, CI runners or deployment. The next phase should qualify the actual Three renderer and establish a single visually excellent district before replacing the remaining art. See `docs/phase01.md` for evidence and outstanding acceptance checks.
+
+## Marina art preview (Phase 02)
+
+Run `npm run export:offline` and open `exports/skyline-marina-preview.html` to try the localized art candidate without dependencies. With Vite, add `?district=marina` to the URL; optionally combine with `&renderer=three` for the still-unqualified experimental adapter. Classic remains the default. The new mesh source is checksum-catalogued. See [Phase 02 verification and limitations](docs/phase02.md). Do not treat this preview as a complete premium district or production renderer.
+
+## Phase 02B GLB/PBR candidate
+
+Run `npm run export:offline` to generate the original landmark GLB and the additional `exports/skyline-marina-pbr-preview.html` legacy WebGL preview. To try the experimental loader on a working Vite setup use `?district=marina-pbr&renderer=three`. This path has not yet been executed with real Three.js dependencies. See [Phase 02B evidence and qualification gate](docs/phase02b.md). Classic remains the default.
+
+## Phase 03 optimization candidate
+
+The dependency-free preparation step also generates the indexed lighthouse model (22.8% smaller). The experimental Three path uses this model; original geometry and legacy previews remain unchanged. See [Phase 03 evidence](docs/phase03.md) for numerical and WebGL comparison and unresolved production gates.
+
+## Phase 04 environmental candidate
+
+Run `npm run export:offline` to generate `exports/skyline-marina-environment.html`. On the Vite shell use `?district=marina-environment`. This is a separately selectable native WebGL lighting profile; the existing Three.js preview is unchanged and remains unqualified. See [Phase 04 evidence](docs/phase04.md).
+
+## Phase 05 waterfront candidate
+
+Run `npm run export:offline` to generate `exports/skyline-marina-harbor.html`. Use `?district=marina-harbor` in the Vite shell for the native WebGL preview. Selected scenery is replaced with the original harbor kit; gameplay and the prior rendering routes remain unchanged. See [Phase 05 verification and limitations](docs/phase05.md).
+
+## Phase 06 surface-fidelity candidate
+
+Run `npm run export:offline` to generate `exports/skyline-marina-surfaces.html`. Use `?district=marina-surfaces` in the Vite shell for the native WebGL preview. Original periodic texture atlases replace the prior maps without increasing raw payload or geometry; earlier previews and gameplay are preserved. See [Phase 06 results and limitations](docs/phase06.md).
