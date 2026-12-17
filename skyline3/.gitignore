@@ -6,3 +6,6 @@ pack-report.json
 skyline3-marina.html
 *.png
 __pycache__/
+bundle-r3.json
+refine-report.json
+skyline3-marina-r3.html
