@@ -79,6 +79,28 @@
       "sha256": "185d259d5ba93f0097ae92d9c5110b404c843f88988f8a539d8a35cad8c4da2c",
       "attribution": "SKYLINE 2.0",
       "modifications": "Deterministic periodic albedo and normal-roughness atlas generation"
+    },
+    {
+      "id": "harbor-kit-07",
+      "path": "harbor-kit-07.js",
+      "kind": "mesh-source",
+      "author": "SKYLINE project",
+      "license": "Original project asset; no third-party asset license claimed",
+      "source": "Phase 07 authored material contract",
+      "sha256": "e910c020d3aa2daefc68d32c2b320abbfbf57f0ddbce24aac12651b28241415f",
+      "attribution": "SKYLINE 2.0",
+      "modifications": "Explicit material ownership and stable atlas IDs"
+    },
+    {
+      "id": "material-schema-07",
+      "path": "material-schema-07.mjs",
+      "kind": "mesh-source",
+      "author": "SKYLINE project",
+      "license": "Original project asset; no third-party asset license claimed",
+      "source": "Phase 07 authored material contract",
+      "sha256": "d83f1bb77fd98cff2aeb12d4e40d27ef5f52a3a3041c2e6f1e325f52f44aab13",
+      "attribution": "SKYLINE 2.0",
+      "modifications": "Explicit material ownership and stable atlas IDs"
     }
   ],
   "classic": {

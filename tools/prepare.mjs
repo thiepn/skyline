@@ -1,3 +1,4 @@
+import { assetFirstPreview, generateAssetPack07 } from './asset-first.mjs';
 import { surfacePreview, surfaceMetadata } from './surfaces.mjs';
 import { generateSurfaceAtlases } from '../assets/surface-kit-06.mjs';
 import { harborPreview } from './harbor.mjs';
@@ -32,5 +33,6 @@ const pbr=pbrPreview(marinaPreview(html));writeFileSync('public/marina-pbr.html'
 const environment=environmentPreview(pbr);writeFileSync('public/marina-environment.html',environment);
 const harbor=harborPreview(environment);writeFileSync('public/marina-harbor.html',harbor);
 const surfaces=generateSurfaceAtlases(),surface=surfacePreview(harbor,surfaces);writeFileSync('public/marina-surfaces.html',surface);console.log('Surface atlas:',surfaceMetadata(surfaces));
-if(process.argv.includes('--export')){mkdirSync('exports',{recursive:true});writeFileSync('exports/skyline-classic.html',bytes);writeFileSync('exports/skyline-marina-preview.html',marinaPreview(html));writeFileSync('exports/skyline-marina-pbr-preview.html',pbr);writeFileSync('exports/skyline-marina-environment.html',environment);writeFileSync('exports/skyline-marina-harbor.html',harbor);writeFileSync('exports/skyline-marina-surfaces.html',surface);}
+const assetFirst=assetFirstPreview(surface);writeFileSync('public/marina-assets.html',assetFirst);const pack07=generateAssetPack07(assetFirst,surfaces);console.log('Asset pack:',pack07.instances.length,pack07.rawBytes,pack07.packedBytes);
+if(process.argv.includes('--export')){mkdirSync('exports',{recursive:true});writeFileSync('exports/skyline-classic.html',bytes);writeFileSync('exports/skyline-marina-preview.html',marinaPreview(html));writeFileSync('exports/skyline-marina-pbr-preview.html',pbr);writeFileSync('exports/skyline-marina-environment.html',environment);writeFileSync('exports/skyline-marina-harbor.html',harbor);writeFileSync('exports/skyline-marina-surfaces.html',surface);writeFileSync('exports/skyline-marina-assets.html',assetFirst);}
 console.log('Verified and prepared Classic:',expected,'('+bytes.length+' bytes)');

@@ -62,3 +62,7 @@ Run `npm run export:offline` to generate `exports/skyline-marina-harbor.html`. U
 ## Phase 06 surface-fidelity candidate
 
 Run `npm run export:offline` to generate `exports/skyline-marina-surfaces.html`. Use `?district=marina-surfaces` in the Vite shell for the native WebGL preview. Original periodic texture atlases replace the prior maps without increasing raw payload or geometry; earlier previews and gameplay are preserved. See [Phase 06 results and limitations](docs/phase06.md).
+
+## Phase 07 asset-first candidate
+
+Run `npm run export:offline` to generate `exports/skyline-marina-assets.html` and the indexed waterfront mesh and texture package under `public/asset-first/`. On the Vite shell select `?district=marina-assets`. The native preview uses explicit material IDs; the exported asset package is not yet a runtime loader. See [Phase 07 verification and limitations](docs/phase07.md).
