@@ -1,3 +1,4 @@
+import { marinaPreview } from './marina-preview.mjs';
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const expected='094a52519af04ffa3aaea261caf791e467ceb76a7d8785b927dacd5554050771';
@@ -19,5 +20,7 @@ injectOnce("'use strict';",`\nconst skylineBridge=(()=>{try{return window.parent
 injectOnce('let {out:staticMesh,chunks}=partitionMesh(vertices);',`if(skylineBridge)try{skylineBridge.init({document,sourceCanvas:canvas,staticMesh,chunks,moving:[...ferries.map((f,i)=>({id:'ferry-'+i,data:new Float32Array(f.mesh)})),...seals.map((f,i)=>({id:'seal-'+i,data:new Float32Array(f.mesh)}))]});skylinePreview=true}catch(e){skylineFallback(e)}`);
 injectOnce('let vp=mult(proj,view);',`if(skylinePreview)try{skylineBridge.frame({view,projection:proj,width:w,height:h,shadows:$('#shadows').checked,elapsed,moving:[...ferries.map((p,i)=>({id:'ferry-'+i,x:p.px,y:p.y,z:p.z,visible:true})),...seals.map((p,i)=>({id:'seal-'+i,x:p.x,y:p.y+.42+.12*Math.sin(elapsed*3+p.x),z:p.z,visible:!collected.has(i)}))]});return}catch(e){skylineFallback(e)}`);
 writeFileSync('public/bridge.html',bridge);
-if(process.argv.includes('--export')){mkdirSync('exports',{recursive:true});writeFileSync('exports/skyline-classic.html',bytes);}
+writeFileSync('public/marina.html',marinaPreview(html));
+writeFileSync('public/marina-three.html',marinaPreview(bridge));
+if(process.argv.includes('--export')){mkdirSync('exports',{recursive:true});writeFileSync('exports/skyline-classic.html',bytes);writeFileSync('exports/skyline-marina-preview.html',marinaPreview(html));}
 console.log('Verified and prepared Classic:',expected,'('+bytes.length+' bytes)');

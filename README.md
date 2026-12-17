@@ -1,4 +1,4 @@
-# SKYLINE 2.0 — Phase 01
+# SKYLINE 2.0 — Phase 02 candidate
 
 A modular production foundation for the original first-person Mediterranean parkour game. Classic V11 remains the qualified gameplay and visual baseline. New Three.js rendering is opt-in and experimental, not the default.
 
@@ -38,3 +38,7 @@ The default Vite entry serves the untouched Classic. Add `?renderer=three` to tr
 ## Scope and next phase
 
 63 rooftops, 114 collision bodies, 3 ferries, existing records, five continuous regression routes and original controls remain frozen. No paid services, CI runners or deployment. The next phase should qualify the actual Three renderer and establish a single visually excellent district before replacing the remaining art. See `docs/phase01.md` for evidence and outstanding acceptance checks.
+
+## Marina art preview (Phase 02)
+
+Run `npm run export:offline` and open `exports/skyline-marina-preview.html` to try the localized art candidate without dependencies. With Vite, add `?district=marina` to the URL; optionally combine with `&renderer=three` for the still-unqualified experimental adapter. Classic remains the default. The new mesh source is checksum-catalogued. See [Phase 02 verification and limitations](docs/phase02.md). Do not treat this preview as a complete premium district or production renderer.
