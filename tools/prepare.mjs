@@ -1,3 +1,4 @@
+import { environmentPreview } from './environment.mjs';
 import { generateIndexed } from './optimize-glb.mjs';
 import { pbrPreview, generatePBR } from './marina-pbr.mjs';
 import { marinaPreview } from './marina-preview.mjs';
@@ -25,5 +26,6 @@ writeFileSync('public/bridge.html',bridge);
 writeFileSync('public/marina.html',marinaPreview(html));
 writeFileSync('public/marina-three.html',marinaPreview(bridge));
 const pbr=pbrPreview(marinaPreview(html));writeFileSync('public/marina-pbr.html',pbr);writeFileSync('public/marina-pbr-three.html',pbrPreview(marinaPreview(bridge)));console.log('PBR asset:',generatePBR(pbr));console.log('Indexed asset:',generateIndexed());
-if(process.argv.includes('--export')){mkdirSync('exports',{recursive:true});writeFileSync('exports/skyline-classic.html',bytes);writeFileSync('exports/skyline-marina-preview.html',marinaPreview(html));writeFileSync('exports/skyline-marina-pbr-preview.html',pbr);}
+const environment=environmentPreview(pbr);writeFileSync('public/marina-environment.html',environment);
+if(process.argv.includes('--export')){mkdirSync('exports',{recursive:true});writeFileSync('exports/skyline-classic.html',bytes);writeFileSync('exports/skyline-marina-preview.html',marinaPreview(html));writeFileSync('exports/skyline-marina-pbr-preview.html',pbr);writeFileSync('exports/skyline-marina-environment.html',environment);}
 console.log('Verified and prepared Classic:',expected,'('+bytes.length+' bytes)');
