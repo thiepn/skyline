@@ -9,3 +9,14 @@ __pycache__/
 bundle-r3.json
 refine-report.json
 skyline3-marina-r3.html
+Marina_di_Aurelia_R4.glb
+bundle-r4.json
+bundle-unbaked-r4.json
+refine-report-r4.json
+replacement-report-r4.json
+scene-manifest-r4.json
+skyline3-marina-r4.html
+art-r4.py
+pack-r4.py
+build-r4.py
+bake-r4.py
