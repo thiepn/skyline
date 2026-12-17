@@ -1,3 +1,40 @@
-# SKYLINE 2.0
+# SKYLINE 2.0 — Phase 01
 
-Production migration of SKYLINE XI (Classic). Phase 01 is in progress; the original V11 gameplay and visual baseline are immutable. The new renderer is experimental until verified. No GitHub Actions or paid services are required.
+A modular production foundation for the original first-person Mediterranean parkour game. Classic V11 remains the qualified gameplay and visual baseline. New Three.js rendering is opt-in and experimental, not the default.
+
+## Run without downloading dependencies
+
+Node 22.12+ is required for reconstruction; no dependencies or network access are needed for the Classic game or the Node regression tests.
+
+```sh
+npm run export:offline
+npm test
+npm run test:regression
+npm run test:assets
+```
+
+Open `exports/skyline-classic.html` in a desktop browser. This reconstructs the exact original 5,691,776-byte file and checks its SHA-256 before writing it. The original source is stored in 22 ordered, byte-preserving chunks because the connected upload interface could not transfer the whole HTML at once. `.gitattributes` prevents newline conversion.
+
+## Development preview
+
+```sh
+npm install
+npm run dev
+npm run build
+```
+
+The default Vite entry serves the untouched Classic. Add `?renderer=three` to try the experimental Three.js adapter. It receives the original mesh, moving objects and camera matrices, retains the Classic input/physics/HUD and automatically falls back to Classic on initialization or frame failure. This Phase 01 adapter does not yet reproduce the original atlas shader or water; it is not a visual upgrade. It temporarily retains both rendering contexts. Vite build and actual Three.js execution have not been verified because npm registry DNS is blocked in the execution environment. Dependencies are pinned, but no lockfile has been generated; install and qualify before treating the preview as production.
+
+## Source ownership
+
+- `classic/parts/`: immutable V11 source; SHA-256 `094a52519af04ffa3aaea261caf791e467ceb76a7d8785b927dacd5554050771`.
+- `tools/prepare.mjs`: deterministic reconstruction, readable generated compatibility sections, and narrow rendering bridge injection. No movement or collision changes.
+- `src/engine/`: TypeScript renderer contracts and mesh decoding.
+- `src/rendering/`: experimental Three.js adapter.
+- `src/assets/`, `assets/`: asset metadata, verification and original material maps/mesh definitions.
+- `tests/`: dependency-free architecture tests, inherited gameplay solver and baselines, browser smoke script.
+- `evidence/`: original logs/provenance, rerun results, and archive digest. The complete unmodified V11 qualification ZIP is included in the downloadable Phase 01 project package under `evidence/original/`, not duplicated in the repository.
+
+## Scope and next phase
+
+63 rooftops, 114 collision bodies, 3 ferries, existing records, five continuous regression routes and original controls remain frozen. No paid services, CI runners or deployment. The next phase should qualify the actual Three renderer and establish a single visually excellent district before replacing the remaining art. See `docs/phase01.md` for evidence and outstanding acceptance checks.

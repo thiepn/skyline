@@ -1,0 +1,7 @@
+PASS byte-identical main route definition
+PASS byte-identical broad phase collision indexing
+PASS byte-identical audio, save data and input
+PASS byte-identical movement and course progression
+PASS embedded atlas and all 8 gutters material-albedo.png 5d94a6159d1dc0bada384cdee28b285830391bad86dc3c0ff4a7bc0c6ddd6d21
+PASS embedded atlas and all 8 gutters material-normal-roughness.png 6fbd513072a088a18c489124bf0695b61f6482ce937585c444cfce6b54e61f6d
+PASS original embedded material maps retained; authored mesh kit embedded; no external script/link/fetch

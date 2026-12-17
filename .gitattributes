@@ -1,0 +1,3 @@
+classic/parts/*.txt -text
+tests/legacy/*.html -text
+*.png binary

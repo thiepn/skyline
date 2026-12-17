@@ -1,0 +1,54 @@
+PASS 40 original roofs preserved byte-for-coordinate 
+PASS six added roofs and three original ferries 
+PASS spawn stable 3s 
+PASS walk and sprint speed 
+PASS jump and gravity 
+PASS slide preserves initial sprint momentum 
+PASS slide hop with open headroom 
+PASS crouch under slide gate; hop blocked by ceiling 
+PASS standing clearance under gate 
+PASS wallrun and walljump 
+PASS wall-jump grace window 
+PASS wall grace expires 
+PASS mantle and momentum carry 
+PASS coyote jump 
+PASS buffer jump on landing 
+PASS ferry rider transport 
+PASS checkpoint order and respawn 
+PASS finish gating and medals 
+PASS mastery seals require ground contact and are unique 
+PASS all seals qualify finished mastery 
+PASS complete original course movement-only 25.68 s, 0 resets
+PASS mastery chain 1 movement-only entry and exit 
+PASS mastery chain 2 movement-only entry and exit 
+PASS mastery chain 3 movement-only entry and exit 
+PASS complete mixed alternate route movement-only 31.91 s, 0 resets
+PASS complete mastery route all six seals and finish 49.93 s, 0 resets, 6 seals
+PASS all 46 V4 rooftops unchanged 
+PASS 17 new roofs and four landmarks 
+PASS static geometry budget 900k 836841 vertices
+PASS Porto Vecchio connected route 
+PASS Mercato delle Arcate connected route 
+PASS Giardino Alto connected route 
+PASS Belvedere del Sole connected route 
+PASS landmarks require ground contact and are unique 
+PASS all four landmarks and finish without teleportation 55.67 s, 0 resets
+PASS all 63 roofs and original collision solids exactly preserved 
+PASS broad-phase candidates contain every nearby solid in original order 14536 positions; average 6.3 candidates vs 114 solids
+PASS loggia mantle technique from grounded approach actual mantle and landing
+PASS market slide technique from grounded sprint actual slide through gate
+PASS wall transfer technique from grounded sprint and jump actual sprint, jump, wall-run, wall-jump, landing
+PASS technique completion cannot be claimed by standing on exits 
+PASS unfinished technique expires and resets on fall 
+PASS completed technique preserved on checkpoint reset and recorded only after finish 
+mantle start {"x":-3.2004221738125476,"y":0,"z":-0.6921062575587188,"vx":0.0014384710491057906,"vz":-0.12141777041400559,"ground":true,"cp":0,"flow":[],"phase":[1,0,0],"falls":0,"elapsed":1.280000000000002}
+mantle exit {"x":-3.2004221738125476,"y":0,"z":-4.663479568483765,"vx":0,"vz":-6.287737398837004,"ground":true,"cp":0,"flow":[0],"phase":[3,0,0],"falls":0,"elapsed":2.1399999999999992}
+main return {"x":0.0208890510335379,"y":0,"z":-3.898975700842683,"vx":0.12240765947201332,"vz":0.002501745775000841,"ground":true,"cp":0,"flow":[0],"phase":[3,0,0],"falls":0,"elapsed":3.7399999999999562}
+checkpoint {"x":4.999657729562039,"y":2,"z":-30.93154664906434,"vx":-0.0003410126485472619,"vz":0.06606560049663793,"ground":true,"cp":4,"flow":[0],"phase":[3,0,0],"falls":0,"elapsed":10.481000000000103}
+slide start {"x":6.8297530942018625,"y":2,"z":-28.663159138982028,"vx":0.07720898941670969,"vz":0.09542196042629399,"ground":true,"cp":4,"flow":[0],"phase":[3,1,0],"falls":0,"elapsed":11.169000000000027}
+slide exit {"x":6.836440336598759,"y":2,"z":-33.14330342797098,"vx":0.0030146808527991543,"vz":-7.048219532254954,"ground":true,"cp":4,"flow":[0,1],"phase":[3,3,0],"falls":0,"elapsed":11.73900000000005}
+wall branch {"x":10.001193694790878,"y":2.5,"z":-37.970520617191454,"vx":-0.04190832600056338,"vz":0.04999264507462591,"ground":true,"cp":4,"flow":[0,1],"phase":[3,3,0],"falls":0,"elapsed":14.950999999999812}
+wall start {"x":11.541909626404994,"y":2.5,"z":-36.097714098145794,"vx":-0.0779469766187201,"vz":-0.09457577502132673,"ground":true,"cp":4,"flow":[0,1],"phase":[3,3,0],"falls":0,"elapsed":15.686999999999731}
+wall exit {"x":9.197130904131683,"y":2.5,"z":-40.55897100570631,"vx":0.7289962659378887,"vz":5.0215539255883614,"ground":true,"cp":4,"flow":[0,1,2],"phase":[3,3,3],"falls":0,"elapsed":17.097000000000026}
+PASS continuous three technique lines and finish 36.07 s, 0 resets, 3/3 technique lines
+RESULT 44 0

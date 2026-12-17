@@ -1,0 +1,27 @@
+{
+  "name": "skyline-2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "prepare:classic": "node tools/prepare.mjs",
+    "dev": "npm run prepare:classic && vite",
+    "build": "npm run prepare:classic && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node tools/prepare.mjs && node --experimental-strip-types --test tests/*.test.mjs",
+    "export:offline": "node tools/prepare.mjs --export",
+    "test:regression": "node tools/prepare.mjs && node tools/regress.mjs",
+    "test:assets": "node tools/validate-assets.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "typescript": "5.9.2",
+    "vite": "7.1.7"
+  }
+}

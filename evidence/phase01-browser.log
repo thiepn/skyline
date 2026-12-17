@@ -1,0 +1,2 @@
+probe True [] []
+{"mode": "controlled-page; local file navigation blocked", "metrics": {"isGL2": true, "sceneOK": true, "sceneHDR": true, "sceneScale": 1, "msSamples": 4, "collisionCells": 92, "movingOK": true, "shadowSize": 4096, "shadowDraws": 1, "drawnVertices": 792795, "totalVertices": 836841, "drawnChunks": 78, "chunks": 105}, "errors": [], "requests": []}

@@ -1,0 +1,19 @@
+PASS legacy record keys and settings restored
+PASS transient CPU mesh released
+PASS better existing records retained
+PASS new best saved
+PASS settings written
+PASS full restart clears stale notice
+PASS pause input clears pending jump and accumulator
+PASS blur stops simulation immediately
+PASS keyboard reverse focus wraps
+PASS keyboard forward focus wraps
+PASS settled pause has no further draw calls
+PASS quality change invalidates pause
+PASS context-loss safe stop and visible recovery instructions
+PASS malformed saves sanitized independently
+PASS short viewport menu scrolls within viewport
+PASS storage denial clearly surfaced without blocking play
+PASS storage denial settings remain usable
+PASS no runtime errors or external requests
+RESULT 18 0

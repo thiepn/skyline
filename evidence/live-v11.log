@@ -1,0 +1,8 @@
+initial True []
+start True
+moved 1.5 -6.21
+paused True
+paused timer unchanged True
+resumed True
+audio {'state': 'running', 'ambient': True, 'wind': True, 'volume': 0.44999998807907104}
+errors [] requests []

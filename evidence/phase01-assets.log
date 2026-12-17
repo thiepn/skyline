@@ -1,0 +1,7 @@
+
+> skyline-2@0.1.0 test:assets
+> node tools/validate-assets.mjs
+
+PASS material-albedo b8942f37f27c6229cc1ba368cbb9b72dcc31b3032858fbbffd77fa82ec2c7f94
+PASS material-normal-roughness f20df93ff1d3c6c83dcafb2c8a14da314b0cd81565516ba962a67fa0741539a9
+PASS authored-assets-v11 ded32b557448cf59bdfb68706493409f090be122c5a3c5823a304c14d7c3fcab

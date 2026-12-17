@@ -1,0 +1,53 @@
+
+> skyline-2@0.1.0 test
+> node tools/prepare.mjs && node --experimental-strip-types --test tests/*.test.mjs
+
+Verified and prepared Classic: 094a52519af04ffa3aaea261caf791e467ceb76a7d8785b927dacd5554050771 (5691776 bytes)
+TAP version 13
+# (node:1903) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Classic exact SHA-256 and length
+ok 1 - Classic exact SHA-256 and length
+  ---
+  duration_ms: 12.286569
+  type: 'test'
+  ...
+# Subtest: legacy source partitions rejoin exactly
+ok 2 - legacy source partitions rejoin exactly
+  ---
+  duration_ms: 62.907977
+  type: 'test'
+  ...
+# Subtest: mesh split maintains positions/colors and rejects invalid input
+ok 3 - mesh split maintains positions/colors and rejects invalid input
+  ---
+  duration_ms: 1.588092
+  type: 'test'
+  ...
+# Subtest: bridge passes world and exact camera, and syncs moving meshes
+ok 4 - bridge passes world and exact camera, and syncs moving meshes
+  ---
+  duration_ms: 3986.595026
+  type: 'test'
+  ...
+# Subtest: preview init failure falls back to Classic
+ok 5 - preview init failure falls back to Classic
+  ---
+  duration_ms: 3175.834505
+  type: 'test'
+  ...
+# Subtest: preview frame failure falls back to Classic once
+ok 6 - preview frame failure falls back to Classic once
+  ---
+  duration_ms: 4055.626425
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11541.854361

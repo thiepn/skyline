@@ -1,0 +1,4 @@
+BLOCKED or FAILED Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/sky11/skyline-v11.html
+Call log:
+  - navigating to "file:///tmp/sky11/skyline-v11.html", waiting until "load"
+

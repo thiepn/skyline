@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "units": "metres",
+  "up": "Y",
+  "assets": [
+    {
+      "id": "material-albedo",
+      "path": "materials/material-albedo.png",
+      "kind": "albedo",
+      "author": "SKYLINE project",
+      "license": "Original project asset; no third-party asset license claimed",
+      "source": "V11 qualification archive",
+      "sha256": "b8942f37f27c6229cc1ba368cbb9b72dcc31b3032858fbbffd77fa82ec2c7f94",
+      "attribution": "SKYLINE Classic",
+      "modifications": "None; exact archived bytes"
+    },
+    {
+      "id": "material-normal-roughness",
+      "path": "materials/material-normal-roughness.png",
+      "kind": "normal-roughness",
+      "author": "SKYLINE project",
+      "license": "Original project asset; no third-party asset license claimed",
+      "source": "V11 qualification archive",
+      "sha256": "f20df93ff1d3c6c83dcafb2c8a14da314b0cd81565516ba962a67fa0741539a9",
+      "attribution": "SKYLINE Classic",
+      "modifications": "None; exact archived bytes"
+    },
+    {
+      "id": "authored-assets-v11",
+      "path": "authored-assets-v11.js",
+      "kind": "mesh-source",
+      "author": "SKYLINE project",
+      "license": "Original project asset; no third-party asset license claimed",
+      "source": "V11 qualification archive",
+      "sha256": "ded32b557448cf59bdfb68706493409f090be122c5a3c5823a304c14d7c3fcab",
+      "attribution": "SKYLINE Classic",
+      "modifications": "None; exact archived bytes"
+    }
+  ],
+  "classic": {
+    "sha256": "094a52519af04ffa3aaea261caf791e467ceb76a7d8785b927dacd5554050771",
+    "source": "original V11 HTML",
+    "license": "original project assets; no third-party assets claimed"
+  }
+}
