@@ -1,3 +1,4 @@
+import { pbrPreview, generatePBR } from './marina-pbr.mjs';
 import { marinaPreview } from './marina-preview.mjs';
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -22,5 +23,6 @@ injectOnce('let vp=mult(proj,view);',`if(skylinePreview)try{skylineBridge.frame(
 writeFileSync('public/bridge.html',bridge);
 writeFileSync('public/marina.html',marinaPreview(html));
 writeFileSync('public/marina-three.html',marinaPreview(bridge));
-if(process.argv.includes('--export')){mkdirSync('exports',{recursive:true});writeFileSync('exports/skyline-classic.html',bytes);writeFileSync('exports/skyline-marina-preview.html',marinaPreview(html));}
+const pbr=pbrPreview(marinaPreview(html));writeFileSync('public/marina-pbr.html',pbr);writeFileSync('public/marina-pbr-three.html',pbrPreview(marinaPreview(bridge)));console.log('PBR asset:',generatePBR(pbr));
+if(process.argv.includes('--export')){mkdirSync('exports',{recursive:true});writeFileSync('exports/skyline-classic.html',bytes);writeFileSync('exports/skyline-marina-preview.html',marinaPreview(html));writeFileSync('exports/skyline-marina-pbr-preview.html',pbr);}
 console.log('Verified and prepared Classic:',expected,'('+bytes.length+' bytes)');

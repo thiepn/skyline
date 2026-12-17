@@ -42,3 +42,7 @@ The default Vite entry serves the untouched Classic. Add `?renderer=three` to tr
 ## Marina art preview (Phase 02)
 
 Run `npm run export:offline` and open `exports/skyline-marina-preview.html` to try the localized art candidate without dependencies. With Vite, add `?district=marina` to the URL; optionally combine with `&renderer=three` for the still-unqualified experimental adapter. Classic remains the default. The new mesh source is checksum-catalogued. See [Phase 02 verification and limitations](docs/phase02.md). Do not treat this preview as a complete premium district or production renderer.
+
+## Phase 02B GLB/PBR candidate
+
+Run `npm run export:offline` to generate the original landmark GLB and the additional `exports/skyline-marina-pbr-preview.html` legacy WebGL preview. To try the experimental loader on a working Vite setup use `?district=marina-pbr&renderer=three`. This path has not yet been executed with real Three.js dependencies. See [Phase 02B evidence and qualification gate](docs/phase02b.md). Classic remains the default.

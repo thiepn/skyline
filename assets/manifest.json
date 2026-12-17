@@ -46,6 +46,17 @@
       "sha256": "c40f90c81195ea53e8260dbae4ec65a04cd283cda7a00112b837cfd63e11ec77",
       "attribution": "SKYLINE 2.0",
       "modifications": "New lighthouse and inset paving; no external assets"
+    },
+    {
+      "id": "marina-facades-02b",
+      "path": "marina-facades-02b.js",
+      "kind": "mesh-source",
+      "author": "SKYLINE project",
+      "license": "Original project asset; no third-party asset license claimed",
+      "source": "Phase 02B original geometry",
+      "sha256": "47581b92d5dedc6a3f59ce87fa43d78636f76b8bd9d753f9a74fe2ff3953c5da",
+      "attribution": "SKYLINE 2.0",
+      "modifications": "Nearby scenic facade composition, no collision changes"
     }
   ],
   "classic": {
