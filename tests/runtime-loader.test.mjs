@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createServer} from 'node:http';
+import {loadRuntimeBundle08} from '../src/runtime/asset-loader.mjs';
+const dir='public/asset-first/',manifest=JSON.parse(readFileSync(dir+'manifest.json'));
+test('real loopback HTTP loader: complete verified bundle, damaged/missing data and timeout reject',async()=>{let mode='ok';const server=createServer((req,res)=>{const path=req.url.split('/').pop();if(mode==='timeout')return;if(mode==='missing'&&path==='normal.rgba'){res.writeHead(404).end();return;}try{const data=readFileSync(dir+path);if(mode==='corrupt'&&path==='house-000.skm')data[data.length-1]^=1;res.end(data);}catch{res.writeHead(404).end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));const url=new URL('http://127.0.0.1:'+server.address().port+'/');try{const bundle=await loadRuntimeBundle08(url);assert.equal(Object.keys(bundle.files).length,25);assert.equal(bundle.textures.length,2);for(const m of manifest.instances)assert.deepEqual(Buffer.from(bundle.files[m.name]),readFileSync(dir+m.name));for(let i=0;i<2;i++)assert.deepEqual(Buffer.from(bundle.textures[i]),readFileSync(dir+manifest.textures[i].path));mode='corrupt';await assert.rejects(loadRuntimeBundle08(url),/digest mismatch/);mode='missing';await assert.rejects(loadRuntimeBundle08(url),/HTTP 404/);mode='timeout';await assert.rejects(loadRuntimeBundle08(url,100),/abort/i);}finally{server.closeAllConnections();await new Promise(r=>server.close(r));}});

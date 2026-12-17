@@ -66,3 +66,7 @@ Run `npm run export:offline` to generate `exports/skyline-marina-surfaces.html`.
 ## Phase 07 asset-first candidate
 
 Run `npm run export:offline` to generate `exports/skyline-marina-assets.html` and the indexed waterfront mesh and texture package under `public/asset-first/`. On the Vite shell select `?district=marina-assets`. The native preview uses explicit material IDs; the exported asset package is not yet a runtime loader. See [Phase 07 verification and limitations](docs/phase07.md).
+
+## Phase 08 runtime asset candidate
+
+Run `npm run export:offline` to generate `exports/skyline-marina-runtime.html`. On the Vite shell select `?district=marina-runtime` for the external bundle route, with procedural and embedded-texture fallbacks. The native renderer now consumes exported meshes and uses indexed static drawing on WebGL2. See [Phase 08 evidence and limitations](docs/phase08.md).
