@@ -2,10 +2,11 @@ import type { SceneRenderer } from './engine/contract.ts';
 const status = document.querySelector<HTMLElement>('#status')!;
 const params = new URLSearchParams(location.search);
 let adapter: SceneRenderer | undefined;
-const environment = params.get('district') === 'marina-environment';
+const harbor = params.get('district') === 'marina-harbor';
+const environment = harbor || params.get('district') === 'marina-environment';
 const pbr = params.get('district') === 'marina-pbr';
 const marina = pbr || params.get('district') === 'marina';
-let source = environment ? './marina-environment.html' : pbr ? './marina-pbr.html' : marina ? './marina.html' : './classic.html';
+let source = harbor ? './marina-harbor.html' : environment ? './marina-environment.html' : pbr ? './marina-pbr.html' : marina ? './marina.html' : './classic.html';
 if (environment && params.get('renderer') === 'three') console.warn('Environment preview currently requires native WebGL; Three art parity is not qualified');
 if (!environment && params.get('renderer') === 'three') {
   try { const { ThreeRenderer } = await import('./rendering/three-renderer.ts'); adapter = pbr ? await ThreeRenderer.withMarinaAsset(new URL('./',document.baseURI)) : new ThreeRenderer(); window.__skylineRenderer = adapter; source = pbr ? './marina-pbr-three.html' : marina ? './marina-three.html' : './bridge.html'; }

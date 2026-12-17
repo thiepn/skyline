@@ -57,6 +57,17 @@
       "sha256": "47581b92d5dedc6a3f59ce87fa43d78636f76b8bd9d753f9a74fe2ff3953c5da",
       "attribution": "SKYLINE 2.0",
       "modifications": "Nearby scenic facade composition, no collision changes"
+    },
+    {
+      "id": "harbor-kit-05",
+      "path": "harbor-kit-05.js",
+      "kind": "mesh-source",
+      "author": "SKYLINE project",
+      "license": "Original project asset; no third-party asset license claimed",
+      "source": "Phase 05 original visual geometry",
+      "sha256": "41a960a6c96671cf76872b5f2b7ae859292881303372145b4dfaff41cf9f43a7",
+      "attribution": "SKYLINE 2.0",
+      "modifications": "Replacement waterfront houses, umbrella pines and sailboats; visual-only"
     }
   ],
   "classic": {

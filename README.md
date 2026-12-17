@@ -54,3 +54,7 @@ The dependency-free preparation step also generates the indexed lighthouse model
 ## Phase 04 environmental candidate
 
 Run `npm run export:offline` to generate `exports/skyline-marina-environment.html`. On the Vite shell use `?district=marina-environment`. This is a separately selectable native WebGL lighting profile; the existing Three.js preview is unchanged and remains unqualified. See [Phase 04 evidence](docs/phase04.md).
+
+## Phase 05 waterfront candidate
+
+Run `npm run export:offline` to generate `exports/skyline-marina-harbor.html`. Use `?district=marina-harbor` in the Vite shell for the native WebGL preview. Selected scenery is replaced with the original harbor kit; gameplay and the prior rendering routes remain unchanged. See [Phase 05 verification and limitations](docs/phase05.md).
