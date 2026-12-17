@@ -70,3 +70,7 @@ Run `npm run export:offline` to generate `exports/skyline-marina-assets.html` an
 ## Phase 08 runtime asset candidate
 
 Run `npm run export:offline` to generate `exports/skyline-marina-runtime.html`. On the Vite shell select `?district=marina-runtime` for the external bundle route, with procedural and embedded-texture fallbacks. The native renderer now consumes exported meshes and uses indexed static drawing on WebGL2. See [Phase 08 evidence and limitations](docs/phase08.md).
+
+## Phase 09 waterfront composition candidate
+
+Run `npm run export:offline` to generate `exports/skyline-marina-premium.html` and the separate SKM1 pack under `public/premium/`. The Vite shell route `?district=marina-premium` uses embedded new assets and preserves the earlier Phase 08 external bundle route. See [Phase 09 evidence and limitations](docs/phase09.md).

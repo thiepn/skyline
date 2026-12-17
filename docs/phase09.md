@@ -1,0 +1,21 @@
+# Phase 09 — Waterfront composition and authored asset refinement (native candidate)
+
+Parent: 67f101d35800379940df4b2a062f2620dfc0c8fe. Scope: make the established 25-asset runtime kit visually more coherent, especially scenic buildings previously appearing to float at the waterline. Preserve simulation, Classic, prior routes and runtime infrastructure.
+
+## Implemented
+- 12 houses retain their original placements and main structures, with masonry caissons, seaward aprons, bollards, alternating hipped and gabled roof forms, layered roof courses, roof vents on gabled buildings and selective corner stones.
+- Eight umbrella pines have stone planting piers and refined four-branch crowns, five decorative sailboats gain cabins, windows and rigging. New geometry is visual-only and outside the authored playable route; no new collision bodies, moving ferry changes or RNG consumption.
+- Original derived albedo map for limestone/stucco/terracotta with restrained periodic tonal aging. Same 1024x512 RGBA8 dimensions; wrapped gutters preserved; normal/roughness map unchanged. This is a refinement of the stylized atlas, not new photogrammetry or high-resolution PBR.
+- Rebuilds 25 indexed SKM1 meshes under public/premium with explicit material IDs, placement metadata, SHA-256 manifest and two atlas files. The Phase 08 runtime consumes the new embedded mesh binaries; procedural reconstruction remains available on missing/corrupt data. Separate ?district=marina-premium route and exports/skyline-marina-premium.html; previous external bundle path and all prior previews unchanged. No new external bundle fetching on this route.
+
+## Actual verification
+- Checksum-verified Phase 07 HTML and Phase 08 runtime HTML; all 55 entries in the Phase 08 evidence archive checked. Reused asset-first and runtime-assets modules match the parent Git blob SHAs. Classic subtree remains unchanged.
+- 3/3 new tests: atlas determinism and gutter equality; 25 mesh SHA-256, exact Float32 tuple and material IDs, unchanged placements and unrelated static geometry, source/embedded/missing-bundle CPU geometry equivalence; course records, collision data, RNG and budget. An initial test failed due to cross-VM array prototype comparison, corrected by comparing serialized values, then all passed.
+- New variant passed 44/44 inherited gameplay regression checks. Prior variants were not all rerun.
+- Matched Chromium SwiftShader native WebGL2 at 960x600, four views per variant and reduced-quality/no-shadow mode. All 25 meshes loaded, indexed mode active, zero observed GL/page errors or network requests. Same 105 chunks, 92 collision cells, 4096 shadow map and 4x MSAA. Browser harness freezes automatic animation for controlled captures. Prior runtime browser fallback tests remain documented; this session tested the new procedural fallback at CPU capture level, not a new corrupted-asset browser run.
+- Initial dense geometry exceeded 900000 vertices. Reduced repeated stone and foliage geometry to retain original ceiling: 886668 -> 899742 submitted vertices (+13074, 1.47%), unique GPU vertices 690524 -> 700452. Static GPU buffer payload 29096060 -> 29515692 bytes (+419632, 1.44%). Raw texture payload 4194304 bytes in both; new indexed scenic pack 1287426 bytes versus 1029604. Offline HTML 7084866 -> 7432103 bytes.
+- Verified output SHA-256 9247f001c015a7cc08cc9b9996154442ef4f5e5f2d92150b815eb0587a7ea8cf. Original Phase 08 runtime d9c042f1f1e09f11eaab111b851801d2297622c98e534c7e8574b895626e7193.
+- Direct visual review: better shoreline foundations, more defined roof courses, greater roof-form variety and improved foliage silhouettes. The overall style remains low-poly/stylized; the result does not satisfy a full premium scene-remaster or photorealistic acceptance gate.
+
+## Reproduce
+Run npm run export:offline, node --test tests/premium.test.mjs, npm run test:regression and xvfb-run -a python tests/premium-browser.py. The new generator and targeted tests were executed against checksum-verified prior preview and asset files. The full cumulative preparation and Vite/TypeScript build were not executed here. No hardware FPS claim, Three.js runtime qualification, new high-resolution PBR pipeline, full served-origin browser validation, paid resources, CI, merge or deployment.

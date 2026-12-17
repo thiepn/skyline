@@ -101,6 +101,17 @@
       "sha256": "d83f1bb77fd98cff2aeb12d4e40d27ef5f52a3a3041c2e6f1e325f52f44aab13",
       "attribution": "SKYLINE 2.0",
       "modifications": "Explicit material ownership and stable atlas IDs"
+    },
+    {
+      "id": "premium-kit-09",
+      "path": "premium-kit-09.js",
+      "kind": "mesh-source",
+      "author": "SKYLINE project",
+      "license": "Original project asset; no third-party asset license claimed",
+      "source": "Phase 09 original visual geometry",
+      "sha256": "5bbd3e386391975cc7a64a88dadd855f822362a2660d50791acb8380212553e3",
+      "attribution": "SKYLINE 2.0",
+      "modifications": "Waterfront foundations, roof composition, planting piers and pine crowns"
     }
   ],
   "classic": {
