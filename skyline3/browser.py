@@ -1,0 +1,18 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import json, math, sys, os
+root=Path(__file__).parent
+views=[('start',0,0,2,0,-.08),('harbor',16,-4,28,math.atan2(14,10),-.12),('facade',16,-10,28,math.atan2(14,10),-.12),('checkpoint',5,2,-30,math.pi,.0)]
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=False,args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+ for name,path in [('rc1',root/'rc1.html'),('marina',root/'skyline3-marina.html')]:
+  page=b.new_page(viewport={'width':960,'height':600});errors=[];requests=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:print('console:',m.text[:300],flush=True) if m.type in ['error','warning'] else None);page.on('request',lambda r:requests.append(r.url))
+  html=path.read_text().replace("new URLSearchParams(location.search).get('test')","'1'").replace('respawn(true);requestAnimationFrame(frame);','respawn(true);')
+  page.set_content(html,wait_until='load',timeout=120000);print(name,'initial',page.evaluate('__skyline.metrics()'),flush=True)
+  for v,x,y,z,yaw,pitch in views:
+   page.evaluate("document.querySelector('#menu').style.display='none'; __skyline.set("+json.dumps(dict(x=x,y=y,z=z,yaw=yaw,pitch=pitch))+"); __skyline.render()")
+   page.screenshot(path=str(root/f'{name}-{v}.png'),timeout=120000);assert page.evaluate('__skyline.gl()')==0
+  print(name,'final',json.dumps(page.evaluate('__skyline.metrics()')),'errors',errors,'requests',requests,flush=True);assert not errors;assert not requests
+  if name=='marina':assert page.evaluate('__skyline.metrics().art30!==null')
+  page.close()
+ b.close()
