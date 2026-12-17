@@ -68,6 +68,17 @@
       "sha256": "41a960a6c96671cf76872b5f2b7ae859292881303372145b4dfaff41cf9f43a7",
       "attribution": "SKYLINE 2.0",
       "modifications": "Replacement waterfront houses, umbrella pines and sailboats; visual-only"
+    },
+    {
+      "id": "surface-kit-06",
+      "path": "surface-kit-06.mjs",
+      "kind": "mesh-source",
+      "author": "SKYLINE project",
+      "license": "Original project asset; no third-party asset license claimed",
+      "source": "Phase 06 original procedural texture source",
+      "sha256": "185d259d5ba93f0097ae92d9c5110b404c843f88988f8a539d8a35cad8c4da2c",
+      "attribution": "SKYLINE 2.0",
+      "modifications": "Deterministic periodic albedo and normal-roughness atlas generation"
     }
   ],
   "classic": {

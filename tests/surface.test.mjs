@@ -1,0 +1,8 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {generateSurfaceAtlases,SIZE,MATERIALS,surface} from '../assets/surface-kit-06.mjs';
+import {surfacePreview,surfaceMetadata} from '../tools/surfaces.mjs';
+const base=readFileSync('public/marina-harbor.html','utf8'),candidate=readFileSync('public/marina-surfaces.html','utf8'),a=generateSurfaceAtlases();
+test('original atlas deterministic, matching raw byte budget, independent materials and wrapped gutters',()=>{assert.equal(MATERIALS.length,8);const b=generateSurfaceAtlases();assert.deepEqual(a,b);assert.equal(a.albedo.length,1024*512*4);assert.equal(a.normal.length,a.albedo.length);assert.equal(surfaceMetadata(a).bytes,4194304);for(let i=0;i<8;i++){const {width,cell,gutter,core}=SIZE,ox=i%4*cell,oy=Math.floor(i/4)*cell;for(const image of [a.albedo,a.normal]){const px=(x,y)=>image.subarray(((oy+y)*width+ox+x)*4,((oy+y)*width+ox+x)*4+4);for(let j=0;j<cell;j++){assert.deepEqual(px(0,j),px(core,j));assert.deepEqual(px(j,0),px(j,core));}assert.equal(px(gutter,gutter)[3],255);}assert.deepEqual(surface(i,.125,.25),surface(i,1.125,-.75));}assert.ok(surface(5,.125,.25).r<surface(0,.125,.25).r);});
+test('surface preview deterministically patches only atlas and world fragment shader',()=>{assert.equal(surfacePreview(base,a),candidate);assert.throws(()=>surfacePreview(candidate,a));assert.throws(()=>surfacePreview('bad',a));assert.equal(candidate.slice(candidate.indexOf('const sky=')),base.slice(base.indexOf('const sky=')));assert.equal(candidate.slice(0,candidate.indexOf('function makeMaterialAtlas')),base.slice(0,base.indexOf('function makeMaterialAtlas')));});

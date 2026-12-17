@@ -58,3 +58,7 @@ Run `npm run export:offline` to generate `exports/skyline-marina-environment.htm
 ## Phase 05 waterfront candidate
 
 Run `npm run export:offline` to generate `exports/skyline-marina-harbor.html`. Use `?district=marina-harbor` in the Vite shell for the native WebGL preview. Selected scenery is replaced with the original harbor kit; gameplay and the prior rendering routes remain unchanged. See [Phase 05 verification and limitations](docs/phase05.md).
+
+## Phase 06 surface-fidelity candidate
+
+Run `npm run export:offline` to generate `exports/skyline-marina-surfaces.html`. Use `?district=marina-surfaces` in the Vite shell for the native WebGL preview. Original periodic texture atlases replace the prior maps without increasing raw payload or geometry; earlier previews and gameplay are preserved. See [Phase 06 results and limitations](docs/phase06.md).

@@ -1,3 +1,5 @@
+import { surfacePreview, surfaceMetadata } from './surfaces.mjs';
+import { generateSurfaceAtlases } from '../assets/surface-kit-06.mjs';
 import { harborPreview } from './harbor.mjs';
 import { environmentPreview } from './environment.mjs';
 import { generateIndexed } from './optimize-glb.mjs';
@@ -29,5 +31,6 @@ writeFileSync('public/marina-three.html',marinaPreview(bridge));
 const pbr=pbrPreview(marinaPreview(html));writeFileSync('public/marina-pbr.html',pbr);writeFileSync('public/marina-pbr-three.html',pbrPreview(marinaPreview(bridge)));console.log('PBR asset:',generatePBR(pbr));console.log('Indexed asset:',generateIndexed());
 const environment=environmentPreview(pbr);writeFileSync('public/marina-environment.html',environment);
 const harbor=harborPreview(environment);writeFileSync('public/marina-harbor.html',harbor);
-if(process.argv.includes('--export')){mkdirSync('exports',{recursive:true});writeFileSync('exports/skyline-classic.html',bytes);writeFileSync('exports/skyline-marina-preview.html',marinaPreview(html));writeFileSync('exports/skyline-marina-pbr-preview.html',pbr);writeFileSync('exports/skyline-marina-environment.html',environment);writeFileSync('exports/skyline-marina-harbor.html',harbor);}
+const surfaces=generateSurfaceAtlases(),surface=surfacePreview(harbor,surfaces);writeFileSync('public/marina-surfaces.html',surface);console.log('Surface atlas:',surfaceMetadata(surfaces));
+if(process.argv.includes('--export')){mkdirSync('exports',{recursive:true});writeFileSync('exports/skyline-classic.html',bytes);writeFileSync('exports/skyline-marina-preview.html',marinaPreview(html));writeFileSync('exports/skyline-marina-pbr-preview.html',pbr);writeFileSync('exports/skyline-marina-environment.html',environment);writeFileSync('exports/skyline-marina-harbor.html',harbor);writeFileSync('exports/skyline-marina-surfaces.html',surface);}
 console.log('Verified and prepared Classic:',expected,'('+bytes.length+' bytes)');
