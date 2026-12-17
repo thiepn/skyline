@@ -11,8 +11,8 @@ with sync_playwright() as p:
  errors=[];requests=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:requests.append(r.url))
  page.goto(url);iframe=page.frame_locator('iframe');overlay=iframe.locator('canvas[aria-hidden="true"]');overlay.wait_for(state='visible',timeout=60000)
  source=iframe.locator('#c');assert source.evaluate('(c)=>c.style.opacity')=='0'
- assert any(r.endswith('/models/marina-lighthouse.glb') for r in requests)
- assert any(r.endswith('/models/marina-lighthouse.json') for r in requests)
+ assert any(r.endswith('/models/marina-lighthouse-indexed.glb') for r in requests)
+ assert any(r.endswith('/models/marina-lighthouse-indexed.json') for r in requests)
  assert not errors,errors
  # Sample browser RAF intervals: not a GPU benchmark and only comparable on the same machine/settings.
  samples=overlay.evaluate('''() => new Promise(resolve=>{let previous=performance.now(),a=[];const f=t=>{a.push(t-previous);previous=t;if(a.length===60)resolve(a);else requestAnimationFrame(f)};requestAnimationFrame(f)})''')
@@ -20,7 +20,7 @@ with sync_playwright() as p:
  overlay.evaluate("c=>c.dispatchEvent(new Event('webglcontextlost'))")
  overlay.wait_for(state='detached',timeout=15000);assert source.evaluate('(c)=>c.style.opacity')!='0';assert not errors,errors
  # Corrupted payload must fail closed before hiding the Classic canvas.
- page.route('**/models/marina-lighthouse.glb',lambda route:route.fulfill(status=200,body=b'invalid GLB',content_type='model/gltf-binary'))
+ page.route('**/models/marina-lighthouse-indexed.glb',lambda route:route.fulfill(status=200,body=b'invalid GLB',content_type='model/gltf-binary'))
  page.reload();iframe=page.frame_locator('iframe');iframe.locator('#c').wait_for(state='visible',timeout=60000)
  assert iframe.locator('canvas[aria-hidden="true"]').count()==0
  assert iframe.locator('#c').evaluate('(c)=>c.style.opacity')!='0'

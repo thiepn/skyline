@@ -46,3 +46,7 @@ Run `npm run export:offline` and open `exports/skyline-marina-preview.html` to t
 ## Phase 02B GLB/PBR candidate
 
 Run `npm run export:offline` to generate the original landmark GLB and the additional `exports/skyline-marina-pbr-preview.html` legacy WebGL preview. To try the experimental loader on a working Vite setup use `?district=marina-pbr&renderer=three`. This path has not yet been executed with real Three.js dependencies. See [Phase 02B evidence and qualification gate](docs/phase02b.md). Classic remains the default.
+
+## Phase 03 optimization candidate
+
+The dependency-free preparation step also generates the indexed lighthouse model (22.8% smaller). The experimental Three path uses this model; original geometry and legacy previews remain unchanged. See [Phase 03 evidence](docs/phase03.md) for numerical and WebGL comparison and unresolved production gates.

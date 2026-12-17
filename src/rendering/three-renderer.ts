@@ -8,13 +8,13 @@ export class ThreeRenderer implements SceneRenderer {
   readonly replacementVertexCount?: number;
   private landmark?: THREE.Group;
   static async withMarinaAsset(root: URL) {
-    const [metaResponse, modelResponse] = await Promise.all([fetch(new URL('models/marina-lighthouse.json',root)),fetch(new URL('models/marina-lighthouse.glb',root))]);
+    const [metaResponse, modelResponse] = await Promise.all([fetch(new URL('models/marina-lighthouse-indexed.json',root)),fetch(new URL('models/marina-lighthouse-indexed.glb',root))]);
     if (!metaResponse.ok || !modelResponse.ok) throw Error('Marina asset unavailable');
     const meta = await metaResponse.json(); const bytes = await modelResponse.arrayBuffer();
     const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
     if (digest !== meta.sha256 || !Number.isSafeInteger(meta.vertexCount) || meta.vertexCount <= 0) throw Error('Marina asset integrity failure');
     const gltf = await new GLTFLoader().parseAsync(bytes,root.href);
-    let vertices=0; gltf.scene.traverse(o=>{if(o instanceof THREE.Mesh){vertices+=o.geometry.getAttribute('position').count;o.castShadow=true;o.receiveShadow=true;}});
+    let vertices=0; gltf.scene.traverse(o=>{if(o instanceof THREE.Mesh){vertices+=o.geometry.index?.count ?? o.geometry.getAttribute('position').count;o.castShadow=true;o.receiveShadow=true;}});
     if(vertices!==meta.vertexCount){disposeLandmark(gltf.scene);throw Error('Marina GLB vertex count mismatch');}
     return new ThreeRenderer(gltf.scene,vertices);
   }

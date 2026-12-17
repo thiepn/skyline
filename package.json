@@ -11,7 +11,7 @@
     "dev": "npm run prepare:classic && vite",
     "build": "npm run prepare:classic && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node tools/prepare.mjs && node --experimental-strip-types --test tests/*.test.mjs",
+    "test": "node tools/prepare.mjs && node --experimental-strip-types --test --test-concurrency=1 tests/*.test.mjs",
     "export:offline": "node tools/prepare.mjs --export",
     "test:regression": "node tools/prepare.mjs && node tools/regress.mjs",
     "test:assets": "node tools/validate-assets.mjs"
